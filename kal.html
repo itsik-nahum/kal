@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>קל - חשבון</title>
 <style>
   :root {
@@ -17,6 +17,7 @@
     --green-bright: #4ade80;
     --red: #dc2626;
     --red-bright: #f87171;
+    --gold: #f59e0b;
     --border: rgba(255,255,255,0.12);
   }
   * { box-sizing: border-box; }
@@ -26,14 +27,15 @@
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
+    display: flex;
+    flex-direction: column;
   }
   header {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding: 14px 20px;
+    gap: 10px;
+    padding: 14px 18px;
     background: #0e1729;
     border-bottom: 1px solid var(--border);
   }
@@ -41,122 +43,174 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    font-size: 1.25rem;
+    font-size: 1.2rem;
     font-weight: 800;
   }
   .logo-badge {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
     border-radius: 10px;
     background: linear-gradient(135deg, #2563eb, #22c55e);
     display: grid;
     place-items: center;
     font-weight: 900;
     color: #fff;
+    font-size: 1rem;
+  }
+  .locked-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(34, 197, 94, 0.14);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    color: var(--green-bright);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 700;
   }
   .container {
-    max-width: 920px;
-    margin: 24px auto;
-    padding: 0 16px 48px;
-    display: grid;
+    width: 100%;
+    max-width: 520px;
+    margin: 18px auto;
+    padding: 0 16px 36px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .page {
+    display: none;
+    flex-direction: column;
     gap: 16px;
+    animation: fadeIn 0.22s ease;
+  }
+  .page.active {
+    display: flex;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
   }
   .card {
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 18px 20px;
+    border-radius: 18px;
+    padding: 22px 20px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
   }
-  .row {
+  .step-indicator {
     display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
     align-items: center;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 6px;
   }
-  input, select, button {
-    font-family: inherit;
-    font-size: 1rem;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    padding: 10px 14px;
+  .step-dots {
+    display: flex;
+    gap: 6px;
+  }
+  .dot {
+    width: 22px;
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.15);
+  }
+  .dot.active {
+    background: var(--accent-2);
+  }
+  .dot.done {
+    background: var(--green-bright);
+  }
+  h2 {
+    margin: 0 0 8px;
+    font-size: 1.4rem;
+  }
+  p.sub {
+    margin: 0 0 18px;
+    color: var(--muted);
+    font-size: 0.96rem;
+    line-height: 1.45;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .field label {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #dbeafe;
   }
   input, select {
+    width: 100%;
+    font-family: inherit;
+    font-size: 1.05rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    padding: 13px 14px;
     background: var(--card-2);
     color: var(--text);
+    outline: none;
+  }
+  input:focus, select:focus {
+    border-color: var(--accent-2);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
   }
   button {
+    width: 100%;
+    font-family: inherit;
+    font-size: 1.08rem;
+    border-radius: 12px;
+    padding: 14px 18px;
     cursor: pointer;
-    font-weight: 700;
+    font-weight: 800;
     background: var(--accent);
     color: #fff;
     border: none;
     transition: transform 0.06s ease, opacity 0.15s ease;
   }
-  button:hover { opacity: 0.94; }
-  button:active { transform: scale(0.98); }
+  button:hover { opacity: 0.95; }
+  button:active { transform: scale(0.985); }
   button.secondary {
     background: var(--card-2);
     color: var(--text);
     border: 1px solid var(--border);
+    font-weight: 700;
   }
-  button.success-next {
+  button.green-btn {
     background: linear-gradient(135deg, var(--green), #22c55e);
     color: #fff;
+    box-shadow: 0 6px 20px rgba(34, 197, 94, 0.32);
+  }
+  .btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .timer-card {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .timer-val {
     font-size: 1.15rem;
-    padding: 14px 22px;
-    box-shadow: 0 6px 20px rgba(34, 197, 94, 0.35);
-  }
-  .stage-pill {
-    display: inline-block;
-    background: rgba(59, 130, 246, 0.18);
-    border: 1px solid rgba(59, 130, 246, 0.45);
-    color: #bfdbfe;
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-weight: 700;
-    font-size: 0.95rem;
-  }
-  .problem-box {
-    text-align: center;
-    padding: 20px 10px;
-  }
-  .problem-text {
-    font-size: 2rem;
     font-weight: 800;
+    color: #93c5fd;
     direction: ltr;
-    margin: 14px 0 20px;
   }
-  .sign-plus {
+  .timer-val.goal-met {
     color: var(--green-bright);
-    font-weight: 900;
-    padding: 0 4px;
   }
-  .sign-minus {
-    color: var(--red-bright);
-    font-weight: 900;
-    padding: 0 4px;
-  }
-  .answer-input {
-    width: 190px;
-    text-align: center;
-    font-size: 1.25rem;
-    font-weight: 700;
-    direction: ltr;
-  }
-  .hint-text {
-    margin-top: 8px;
-    font-size: 0.85rem;
-    color: var(--muted);
-  }
-  .feedback {
-    margin-top: 14px;
-    font-weight: 700;
-    min-height: 24px;
-  }
-  .ok { color: var(--green-bright); }
-  .err { color: var(--red-bright); }
   .progress-wrap {
-    margin-top: 12px;
+    margin-top: 14px;
   }
   .progress-bar-bg {
     width: 100%;
@@ -172,42 +226,92 @@
     width: 0%;
     transition: width 0.25s ease;
   }
+  .stage-pill {
+    display: inline-block;
+    background: rgba(59, 130, 246, 0.18);
+    border: 1px solid rgba(59, 130, 246, 0.45);
+    color: #bfdbfe;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.92rem;
+  }
+  .problem-box {
+    text-align: center;
+    padding: 24px 16px;
+  }
+  .problem-text {
+    font-size: 2.2rem;
+    font-weight: 900;
+    direction: ltr;
+    margin: 18px 0 22px;
+    letter-spacing: 0.5px;
+  }
+  .sign-plus {
+    color: var(--green-bright);
+    font-weight: 900;
+    padding: 0 5px;
+  }
+  .sign-minus {
+    color: var(--red-bright);
+    font-weight: 900;
+    padding: 0 5px;
+  }
+  .answer-input {
+    width: 100%;
+    max-width: 240px;
+    margin: 0 auto 14px;
+    text-align: center;
+    font-size: 1.45rem;
+    font-weight: 800;
+    direction: ltr;
+    display: block;
+  }
+  .hint-text {
+    margin-top: 10px;
+    font-size: 0.84rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .feedback {
+    margin-top: 14px;
+    font-weight: 800;
+    font-size: 1.05rem;
+    min-height: 26px;
+  }
+  .ok { color: var(--green-bright); }
+  .err { color: var(--red-bright); }
+  .warn { color: var(--gold); }
   .stats-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 10px;
-    margin-top: 8px;
+    margin: 16px 0;
   }
   .stat-box {
     background: var(--card-2);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 12px;
+    border-radius: 14px;
+    padding: 14px 8px;
     text-align: center;
   }
   .stat-num {
-    font-size: 1.45rem;
-    font-weight: 800;
+    font-size: 1.5rem;
+    font-weight: 900;
+    margin-top: 4px;
   }
-  .muted { color: var(--muted); font-size: 0.92rem; }
-  .kids-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 10px;
+  .muted { color: var(--muted); font-size: 0.9rem; }
+  .trophy {
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: 6px;
   }
-  .kid-chip {
-    padding: 7px 12px;
-    border-radius: 999px;
-    background: var(--card-2);
-    border: 1px solid var(--border);
-    cursor: pointer;
-    font-size: 0.92rem;
-  }
-  .kid-chip.active {
-    background: var(--accent);
-    border-color: var(--accent-2);
+  .reg-error {
+    color: var(--red-bright);
     font-weight: 700;
+    font-size: 0.92rem;
+    margin-bottom: 10px;
+    min-height: 20px;
   }
 </style>
 </head>
@@ -218,81 +322,182 @@
     <div class="logo-badge">קל</div>
     <span>קל - חשבון</span>
   </div>
-  <div class="muted" id="activeSummary">מוכן לתרגול</div>
+  <div id="headerUserBadge"></div>
 </header>
 
 <div class="container">
-  <div class="card">
-    <h3 style="margin:0 0 10px;">חשבון אמא וילדים (נשמר במכשיר)</h3>
-    <div class="row">
-      <input type="text" id="motherName" placeholder="שם האמא (למשל: מלכה)" />
-      <input type="email" id="motherEmail" placeholder="מייל האמא" />
-      <button onclick="saveMother()">שמור פרטי אמא</button>
-    </div>
-    <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;" />
-    <div class="row">
-      <input type="text" id="newKidName" placeholder="שם הילד/ה להוספה" />
-      <button class="secondary" onclick="addKid()">+ הוסף ילד/ה</button>
-    </div>
-    <div class="kids-list" id="kidsList"></div>
-  </div>
 
-  <div class="card">
-    <div class="row" style="justify-content:space-between;">
-      <div>
-        <div class="muted">שלב נוכחי</div>
-        <div class="stage-pill" id="stageTitle">5א - חיבור וחיסור מכנה משותף</div>
+  <!-- דף 1: הרשמה חד-פעמית ונעולה -->
+  <section class="page" id="page1">
+    <div class="card">
+      <div class="step-indicator">
+        <span>שלב 1 מתוך 4 • הרשמה ראשונית</span>
+        <div class="step-dots">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
       </div>
-      <div class="row">
+      <h2>הרשמה למכשיר האישי</h2>
+      <p class="sub">ממלאים פעם אחת בלבד. לאחר הלחיצה על "שמור", שם הילד/ה יינעל במכשיר זה.</p>
+
+      <div class="field">
+        <label for="motherNameInput">שם האמא</label>
+        <input type="text" id="motherNameInput" placeholder="הקלידו את שם האמא" />
+      </div>
+
+      <div class="field">
+        <label for="motherEmailInput">המייל של האמא</label>
+        <input type="email" id="motherEmailInput" placeholder="name@example.com" dir="ltr" />
+      </div>
+
+      <div class="field">
+        <label for="kidNameInput">שם הילד/ה</label>
+        <input type="text" id="kidNameInput" placeholder="הקלידו את שם הילד/ה" />
+      </div>
+
+      <div class="reg-error" id="regError"></div>
+
+      <button class="green-btn" onclick="completeRegistration()">שמור</button>
+    </div>
+  </section>
+
+  <!-- דף 2: בחירת רמה ושלב -->
+  <section class="page" id="page2">
+    <div class="card">
+      <div class="step-indicator">
+        <span>שלב 2 מתוך 4 • בחירת רמה</span>
+        <div class="step-dots">
+          <span class="dot done"></span>
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+      </div>
+      <h2 id="welcomeKidTitle">שלום!</h2>
+      <p class="sub" id="motherInfoLine">בחרו את הכיתה והשלב לתרגול היום</p>
+
+      <div class="timer-card">
+        <div>
+          <div style="font-weight:700;font-size:0.95rem;">יעד תרגול יומי: 30 דקות</div>
+          <div class="muted" id="dailyStatusText">בואו נתחיל לצבור דקות תרגול</div>
+        </div>
+        <div class="timer-val" id="dailyTimerPage2">00:00 / 30:00</div>
+      </div>
+
+      <div class="field" style="margin-top:16px;">
+        <label for="stageSelect">בחירת כיתה ושלב תרגול</label>
         <select id="stageSelect" onchange="selectStage(this.value)"></select>
       </div>
+
+      <div class="progress-wrap">
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+          <span class="muted">התקדמות בשלב הנוכחי</span>
+          <strong id="page2ProgressLabel">0 / 50 נכונים</strong>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="page2ProgressBar"></div>
+        </div>
+      </div>
+
+      <div style="margin-top:20px;">
+        <button class="green-btn" onclick="startPractice()">התחל תרגול ←</button>
+      </div>
     </div>
-    <div class="progress-wrap">
-      <div class="row" style="justify-content:space-between;margin-bottom:6px;">
-        <span class="muted">יעד תת-השלב: 50 תשובות נכונות</span>
-        <strong id="correctCountLabel">0 / 50 נכונים</strong>
+  </section>
+
+  <!-- דף 3: מסך תרגול ממוקד -->
+  <section class="page" id="page3">
+    <div class="card" style="padding:14px 16px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+        <span class="stage-pill" id="practiceStageBadge">5א</span>
+        <span class="timer-val" id="dailyTimerPage3" style="font-size:0.98rem;">00:00 / 30:00</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:0.9rem;">
+        <span class="muted">יעד מעבר: 50 תשובות נכונות</span>
+        <strong id="practiceCountLabel">0 / 50</strong>
       </div>
       <div class="progress-bar-bg">
-        <div class="progress-bar-fill" id="progressBar"></div>
+        <div class="progress-bar-fill" id="practiceProgressBar"></div>
       </div>
     </div>
-  </div>
 
-  <div class="card problem-box">
-    <div class="muted" id="kidBanner">תרגול עבור: ילד/ה</div>
-    <div class="problem-text" id="problemText">...</div>
-    <div class="row" style="justify-content:center;">
-      <input type="text" class="answer-input" id="answerInput" placeholder="התשובה שלך" onkeydown="if(event.key==='Enter') checkAnswer()" />
-      <button onclick="checkAnswer()">בדוק תשובה</button>
-      <button class="secondary" onclick="nextProblem(true)">תרגיל חדש</button>
-    </div>
-    <div class="hint-text">למספר מעורב הקלידו שלם ורווח ואז שבר (למשל: 1 2/5), או שבר רגיל (7/5)</div>
-    <div class="feedback" id="feedback"></div>
-    <div id="nextStageArea" style="margin-top:16px;display:none;">
-      <button class="success-next" onclick="advanceToNextStage()">הצלחת! קדימה לשלב הבא ←</button>
-    </div>
-  </div>
+    <div class="card problem-box">
+      <div class="muted" id="practiceKidLabel">תרגיל עבור:</div>
+      <div class="problem-text" id="problemText">...</div>
 
-  <div class="card">
-    <div class="row" style="justify-content:space-between;">
-      <h3 style="margin:0;">סיכום תשובות בשלב</h3>
-      <button class="secondary" onclick="resetStageCounters()">אפס מוני שלב</button>
+      <input
+        type="text"
+        inputmode="text"
+        autocapitalize="off"
+        autocorrect="off"
+        class="answer-input"
+        id="answerInput"
+        placeholder="כתבו תשובה"
+        onkeydown="if(event.key==='Enter') checkAnswer()"
+      />
+
+      <button class="green-btn" onclick="checkAnswer()">בדוק תשובה</button>
+
+      <div class="btn-row">
+        <button class="secondary" onclick="nextProblem(true)">דלג לתרגיל חדש</button>
+        <button class="secondary" onclick="goToPage(2)">החלף רמה</button>
+      </div>
+
+      <div class="hint-text">לשבר הקלידו עם לוכסן (7/5), ולמספר מעורב שלם, רווח ושבר (1 2/5) • צמצמו שברים עד הסוף</div>
+      <div class="feedback" id="feedback"></div>
     </div>
-    <div class="stats-grid">
-      <div class="stat-box">
-        <div class="muted">תשובות נכונות</div>
-        <div class="stat-num ok" id="statCorrect">0</div>
+  </section>
+
+  <!-- דף 4: סיכום ומעבר לאחר 50 תרגילים בחיוב -->
+  <section class="page" id="page4">
+    <div class="card" style="text-align:center;">
+      <div class="step-indicator">
+        <span>שלב 4 מתוך 4 • סיכום ומעבר</span>
+        <div class="step-dots">
+          <span class="dot done"></span>
+          <span class="dot done"></span>
+          <span class="dot done"></span>
+          <span class="dot active"></span>
+        </div>
       </div>
-      <div class="stat-box">
-        <div class="muted">תשובות שגויות</div>
-        <div class="stat-num err" id="statWrong">0</div>
+
+      <div class="trophy">🏆</div>
+      <h2 id="summaryTitle">כל הכבוד! הושלמו 50 תרגילים בחיוב!</h2>
+      <p class="sub" id="summarySubtitle">סיימת בהצלחה את השלב</p>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="muted">תשובות נכונות</div>
+          <div class="stat-num ok" id="sumCorrect">50</div>
+        </div>
+        <div class="stat-box">
+          <div class="muted">שגיאות בדרך</div>
+          <div class="stat-num err" id="sumWrong">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="muted">אחוז הצלחה</div>
+          <div class="stat-num" id="sumAccuracy">100%</div>
+        </div>
       </div>
-      <div class="stat-box">
-        <div class="muted">אחוז הצלחה</div>
-        <div class="stat-num" id="statAccuracy">0%</div>
+
+      <div class="timer-card" style="margin-bottom:18px;text-align:right;">
+        <div>
+          <div style="font-weight:700;font-size:0.92rem;">זמן תרגול היום</div>
+          <div class="muted" id="sumMotherEmail">דיווח עבור אמא</div>
+        </div>
+        <div class="timer-val" id="sumDailyTime">00:00</div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <button class="green-btn" id="advanceStageBtn" onclick="advanceToNextStage()">עבור לשלב הבא ←</button>
+        <button class="secondary" onclick="sendSummaryEmail()">שלח סיכום למייל של אמא</button>
+        <button class="secondary" onclick="goToPage(2)">חזרה לבחירת רמה</button>
       </div>
     </div>
-  </div>
+  </section>
+
 </div>
 
 <script>
@@ -327,21 +532,32 @@ const STAGES = [
   { id: "8ד", label: "8ד - בעיות מילוליות ויחס" }
 ];
 
-const STORAGE_KEY = "kal_cheshbon_family_v5";
+const STORAGE_KEY = "kal_cheshbon_device_locked_v1";
 const TARGET_CORRECT = 50;
+const DAILY_GOAL_SECONDS = 30 * 60;
 
 let state = loadState();
 let seenSignatures = new Set();
 let currentProblem = null;
+let currentPage = 1;
+let timerInterval = null;
+
+function todayKey() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
 
 function defaultState() {
   return {
+    registered: false,
     motherName: "",
     motherEmail: "",
-    activeKidId: "kid_1",
-    kids: [
-      { id: "kid_1", name: "מלי", stageId: "5א", correctInStage: 0, wrongInStage: 0 }
-    ]
+    kidName: "",
+    stageId: "5א",
+    correctInStage: 0,
+    wrongInStage: 0,
+    dailyDate: todayKey(),
+    dailySeconds: 0
   };
 }
 
@@ -350,13 +566,16 @@ function loadState() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return defaultState();
     const parsed = JSON.parse(raw);
-    if (!parsed.kids || !parsed.kids.length) return defaultState();
-    parsed.kids = parsed.kids.map(k => ({
-      ...k,
-      correctInStage: Number(k.correctInStage) || 0,
-      wrongInStage: Number(k.wrongInStage) || 0
-    }));
-    return parsed;
+    const base = defaultState();
+    const merged = { ...base, ...parsed };
+    merged.correctInStage = Number(merged.correctInStage) || 0;
+    merged.wrongInStage = Number(merged.wrongInStage) || 0;
+    merged.dailySeconds = Number(merged.dailySeconds) || 0;
+    if (merged.dailyDate !== todayKey()) {
+      merged.dailyDate = todayKey();
+      merged.dailySeconds = 0;
+    }
+    return merged;
   } catch {
     return defaultState();
   }
@@ -366,12 +585,143 @@ function saveState() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 }
 
-function getActiveKid() {
-  return state.kids.find(k => k.id === state.activeKidId) || state.kids[0];
+function formatTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+function startDailyTimerLoop() {
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (state.registered && currentPage === 3 && !document.hidden) {
+      if (state.dailyDate !== todayKey()) {
+        state.dailyDate = todayKey();
+        state.dailySeconds = 0;
+      }
+      state.dailySeconds += 1;
+      saveState();
+      updateTimerDisplays();
+    }
+  }, 1000);
+}
+
+function updateTimerDisplays() {
+  const formatted = `${formatTime(state.dailySeconds)} / 30:00`;
+  const met = state.dailySeconds >= DAILY_GOAL_SECONDS;
+
+  const t2 = document.getElementById("dailyTimerPage2");
+  const t3 = document.getElementById("dailyTimerPage3");
+  const t4 = document.getElementById("sumDailyTime");
+  const statusText = document.getElementById("dailyStatusText");
+
+  if (t2) {
+    t2.textContent = formatted;
+    t2.className = met ? "timer-val goal-met" : "timer-val";
+  }
+  if (t3) {
+    t3.textContent = formatted;
+    t3.className = met ? "timer-val goal-met" : "timer-val";
+  }
+  if (t4) {
+    t4.textContent = formatTime(state.dailySeconds);
+    t4.className = met ? "timer-val goal-met" : "timer-val";
+  }
+  if (statusText) {
+    statusText.textContent = met
+      ? "כל הכבוד! היעד היומי של 30 דקות הושלם"
+      : `נותרו עוד ${Math.max(1, Math.ceil((DAILY_GOAL_SECONDS - state.dailySeconds) / 60))} דקות ליעד היומי`;
+  }
+}
+
+function goToPage(pageNum) {
+  if (!state.registered && pageNum !== 1) {
+    pageNum = 1;
+  }
+  if (state.registered && pageNum === 1) {
+    pageNum = 2;
+  }
+  currentPage = pageNum;
+  for (let i = 1; i <= 4; i++) {
+    const el = document.getElementById(`page${i}`);
+    if (el) el.classList.toggle("active", i === pageNum);
+  }
+  updateAllViews();
+  if (pageNum === 3) {
+    setTimeout(() => {
+      const inp = document.getElementById("answerInput");
+      if (inp) inp.focus();
+    }, 60);
+  }
+}
+
+function completeRegistration() {
+  if (state.registered) {
+    goToPage(2);
+    return;
+  }
+  const mName = document.getElementById("motherNameInput").value.trim();
+  const mEmail = document.getElementById("motherEmailInput").value.trim();
+  const kName = document.getElementById("kidNameInput").value.trim();
+  const errEl = document.getElementById("regError");
+
+  if (!mName) {
+    errEl.textContent = "נא להזין את שם האמא";
+    return;
+  }
+  if (!mEmail || !mEmail.includes("@")) {
+    errEl.textContent = "נא להזין כתובת מייל תקינה של האמא";
+    return;
+  }
+  if (!kName) {
+    errEl.textContent = "נא להזין את שם הילד/ה";
+    return;
+  }
+
+  errEl.textContent = "";
+  state.motherName = mName;
+  state.motherEmail = mEmail;
+  state.kidName = kName;
+  state.registered = true;
+  saveState();
+  goToPage(2);
+}
+
+function selectStage(stageId) {
+  if (state.stageId !== stageId) {
+    state.stageId = stageId;
+    state.correctInStage = 0;
+    state.wrongInStage = 0;
+    seenSignatures.clear();
+    saveState();
+    updateAllViews();
+  }
+}
+
+function startPractice() {
+  if (state.correctInStage >= TARGET_CORRECT) {
+    goToPage(4);
+    return;
+  }
+  if (!currentProblem) {
+    nextProblem(true);
+  }
+  goToPage(3);
 }
 
 function randInt(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function gcd(a, b) {
+  a = Math.abs(Math.round(a));
+  b = Math.abs(Math.round(b));
+  while (b !== 0) {
+    const t = b;
+    b = a % b;
+    a = t;
+  }
+  return a;
 }
 
 function renderProblemToElement(el, prob) {
@@ -400,30 +750,59 @@ function renderProblemToElement(el, prob) {
   el.appendChild(right);
 }
 
-function parseUserNumber(str) {
-  const clean = str.trim().replace(",", ".").replace(/\s+/g, " ");
-  if (!clean) return NaN;
+function evalSingleTerm(termStr) {
+  const t = termStr.trim().replace(",", ".").replace(/\s+/g, " ");
+  if (!t) return { value: NaN, needsReduction: false };
 
-  const mixedMatch = clean.match(/^([+-]?\d+)\s+(\d+)\s*\/\s*(\d+)$/);
+  const mixedMatch = t.match(/^([+-]?\d+)\s+(\d+)\s*\/\s*(\d+)$/);
   if (mixedMatch) {
     const whole = Number(mixedMatch[1]);
     const num = Number(mixedMatch[2]);
     const den = Number(mixedMatch[3]);
-    if (!Number.isFinite(whole) || !Number.isFinite(num) || !Number.isFinite(den) || den === 0) return NaN;
+    if (!Number.isFinite(whole) || !Number.isFinite(num) || !Number.isFinite(den) || den === 0) {
+      return { value: NaN, needsReduction: false };
+    }
     const sign = whole < 0 ? -1 : 1;
-    return whole + sign * (num / den);
+    const value = whole + sign * (num / den);
+    const needsReduction = (num > 0 && gcd(num, den) > 1) || (num >= den);
+    return { value, needsReduction };
   }
 
-  if (clean.includes("/")) {
-    const parts = clean.split("/");
-    if (parts.length !== 2) return NaN;
+  if (t.includes("/")) {
+    const parts = t.split("/");
+    if (parts.length !== 2) return { value: NaN, needsReduction: false };
     const num = Number(parts[0].trim());
     const den = Number(parts[1].trim());
-    if (!Number.isFinite(num) || !Number.isFinite(den) || den === 0) return NaN;
-    return num / den;
+    if (!Number.isFinite(num) || !Number.isFinite(den) || den === 0) {
+      return { value: NaN, needsReduction: false };
+    }
+    const value = num / den;
+    const needsReduction = (num !== 0 && gcd(num, den) > 1) || (den === 1);
+    return { value, needsReduction };
   }
 
-  return Number(clean);
+  return { value: Number(t), needsReduction: false };
+}
+
+function parseUserAnswer(str) {
+  const clean = str.trim().replace(",", ".").replace(/\s+/g, " ");
+  if (!clean) return { value: NaN, needsReduction: false };
+
+  // Support expressions like 5/5+2/3 or 1+2/3 without needing space
+  if (clean.includes("+") && !clean.startsWith("+")) {
+    const terms = clean.split("+");
+    let sum = 0;
+    let anyNeedsReduction = false;
+    for (const part of terms) {
+      const r = evalSingleTerm(part);
+      if (!Number.isFinite(r.value)) return { value: NaN, needsReduction: false };
+      sum += r.value;
+      if (r.needsReduction) anyNeedsReduction = true;
+    }
+    return { value: sum, needsReduction: anyNeedsReduction || (Math.abs(sum - Math.round(sum)) < 1e-9 && clean.includes("/")) };
+  }
+
+  return evalSingleTerm(clean);
 }
 
 function buildProblemForStage(stageId) {
@@ -459,6 +838,26 @@ function buildProblemForStage(stageId) {
     }
     case "2ד": {
       const a = randInt(2, 5), b = randInt(2, 10);
+      return { left: `${a}`, op: "×", right: `${b}`, answer: a * b };
+    }
+    case "3א": {
+      if (opPick) {
+        const a = randInt(120, 650), b = randInt(80, 340);
+        return { left: `${a}`, op: "+", right: `${b}`, answer: a + b };
+      }
+      const a = randInt(350, 980), b = randInt(90, a - 40);
+      return { left: `${a}`, op: "-", right: `${b}`, answer: a - b };
+    }
+    case "3ב": {
+      const a = randInt(3, 10), b = randInt(3, 10);
+      return { left: `${a}`, op: "×", right: `${b}`, answer: a * b };
+    }
+    case "3ג": {
+      const b = randInt(3, 9), ans = randInt(4, 12);
+      return { left: `${b * ans}`, op: ":", right: `${b}`, answer: ans };
+    }
+    case "4א": {
+      const a = randInt(12, 35), b = randInt(3, 9);
       return { left: `${a}`, op: "×", right: `${b}`, answer: a * b };
     }
     case "5א": {
@@ -497,8 +896,19 @@ function buildProblemForStage(stageId) {
       }
       return { left: `(${n1}/${d1})`, op: ":", right: `(${n2}/${d2})`, answer: (n1 * d2) / (d1 * n2) };
     }
+    case "6א": {
+      const a = randInt(12, 85) / 10, b = randInt(11, 65) / 10;
+      if (opPick) return { left: `${a}`, op: "+", right: `${b}`, answer: Number((a + b).toFixed(2)) };
+      const hi = Math.max(a, b), lo = Math.min(a, b);
+      return { left: `${hi}`, op: "-", right: `${lo}`, answer: Number((hi - lo).toFixed(2)) };
+    }
+    case "7א": {
+      const a = randInt(-15, 15), b = randInt(2, 18);
+      if (opPick) return { left: `${a}`, op: "+", right: `${b}`, answer: a + b };
+      return { left: `${a}`, op: "-", right: `${b}`, answer: a - b };
+    }
     default: {
-      const a = randInt(3, 25), b = randInt(2, 12);
+      const a = randInt(4, 25), b = randInt(3, 12);
       if (opPick) return { left: `${a}`, op: "+", right: `${b}`, answer: a + b };
       return { left: `${a}`, op: "×", right: `${b}`, answer: a * b };
     }
@@ -506,132 +916,101 @@ function buildProblemForStage(stageId) {
 }
 
 function nextProblem(clearFeedback = false) {
-  const kid = getActiveKid();
   if (seenSignatures.size > 120) seenSignatures.clear();
   let candidate = null;
   for (let i = 0; i < 40; i++) {
-    const p = buildProblemForStage(kid.stageId);
-    const sig = `${kid.stageId}|${p.left}|${p.op}|${p.right}`;
+    const p = buildProblemForStage(state.stageId);
+    const sig = `${state.stageId}|${p.left}|${p.op}|${p.right}`;
     if (!seenSignatures.has(sig)) {
       seenSignatures.add(sig);
       candidate = p;
       break;
     }
   }
-  currentProblem = candidate || buildProblemForStage(kid.stageId);
+  currentProblem = candidate || buildProblemForStage(state.stageId);
   renderProblemToElement(document.getElementById("problemText"), currentProblem);
   const input = document.getElementById("answerInput");
   input.value = "";
   input.focus();
   if (clearFeedback) {
-    document.getElementById("feedback").textContent = "";
-    document.getElementById("feedback").className = "feedback";
+    const fb = document.getElementById("feedback");
+    fb.textContent = "";
+    fb.className = "feedback";
   }
 }
 
 function checkAnswer() {
-  const kid = getActiveKid();
   const raw = document.getElementById("answerInput").value;
-  const val = parseUserNumber(raw);
+  const parsed = parseUserAnswer(raw);
+  const val = parsed.value;
   const fb = document.getElementById("feedback");
 
   if (!Number.isFinite(val)) {
-    fb.textContent = "נא להזין מספר, שבר (7/5) או מספר מעורב ברווח (1 2/5)";
+    fb.textContent = "נא לכתוב מספר, שבר (7/5) או מספר מעורב (1 2/5)";
     fb.className = "feedback err";
     return;
   }
 
   if (Math.abs(val - currentProblem.answer) < 1e-6) {
-    kid.correctInStage = Math.min(TARGET_CORRECT, kid.correctInStage + 1);
+    if (parsed.needsReduction) {
+      fb.textContent = "צמצם עד תשובה סופית";
+      fb.className = "feedback warn";
+      const inp = document.getElementById("answerInput");
+      inp.focus();
+      inp.select();
+      return;
+    }
+
+    state.correctInStage = Math.min(TARGET_CORRECT, state.correctInStage + 1);
     saveState();
     fb.textContent = "מצוין! תשובה נכונה";
     fb.className = "feedback ok";
-    updateUI();
-    if (kid.correctInStage >= TARGET_CORRECT) {
-      document.getElementById("nextStageArea").style.display = "block";
+    updateAllViews();
+
+    if (state.correctInStage >= TARGET_CORRECT) {
+      setTimeout(() => goToPage(4), 450);
     } else {
       nextProblem(false);
     }
   } else {
-    kid.wrongInStage += 1;
+    state.wrongInStage += 1;
     saveState();
-    const extraTip = kid.wrongInStage % 5 === 0
-      ? " — יש לא מעט שגיאות בשלב, אפשר לרענן תרגול או לבחור שלב קל יותר"
+    const extraTip = state.wrongInStage % 5 === 0
+      ? " — אפשר להחליף רמה לתרגול קל יותר"
       : "";
     fb.textContent = `לא בדיוק — הנה תרגיל חדש באותו נושא${extraTip}`;
     fb.className = "feedback err";
-    updateUI();
+    updateAllViews();
     nextProblem(false);
   }
 }
 
-function resetStageCounters() {
-  const kid = getActiveKid();
-  kid.correctInStage = 0;
-  kid.wrongInStage = 0;
-  seenSignatures.clear();
-  saveState();
-  document.getElementById("nextStageArea").style.display = "none";
-  updateUI();
-  nextProblem(true);
-}
-
 function advanceToNextStage() {
-  const kid = getActiveKid();
-  const idx = STAGES.findIndex(s => s.id === kid.stageId);
+  const idx = STAGES.findIndex(s => s.id === state.stageId);
   const nextIdx = Math.min(STAGES.length - 1, idx + 1);
-  kid.stageId = STAGES[nextIdx].id;
-  kid.correctInStage = 0;
-  kid.wrongInStage = 0;
+  state.stageId = STAGES[nextIdx].id;
+  state.correctInStage = 0;
+  state.wrongInStage = 0;
   seenSignatures.clear();
   saveState();
-  document.getElementById("nextStageArea").style.display = "none";
-  updateUI();
   nextProblem(true);
+  goToPage(3);
 }
 
-function selectStage(stageId) {
-  const kid = getActiveKid();
-  if (kid.stageId !== stageId) {
-    kid.stageId = stageId;
-    kid.correctInStage = 0;
-    kid.wrongInStage = 0;
-    seenSignatures.clear();
-    saveState();
-    document.getElementById("nextStageArea").style.display = "none";
-    updateUI();
-    nextProblem(true);
-  }
-}
-
-function saveMother() {
-  state.motherName = document.getElementById("motherName").value.trim();
-  state.motherEmail = document.getElementById("motherEmail").value.trim();
-  saveState();
-  updateUI();
-}
-
-function addKid() {
-  const input = document.getElementById("newKidName");
-  const name = input.value.trim();
-  if (!name) return;
-  const id = "kid_" + Date.now();
-  state.kids.push({ id, name, stageId: "5א", correctInStage: 0, wrongInStage: 0 });
-  state.activeKidId = id;
-  input.value = "";
-  seenSignatures.clear();
-  saveState();
-  updateUI();
-  nextProblem(true);
-}
-
-function switchKid(kidId) {
-  state.activeKidId = kidId;
-  seenSignatures.clear();
-  saveState();
-  document.getElementById("nextStageArea").style.display = "none";
-  updateUI();
-  nextProblem(true);
+function sendSummaryEmail() {
+  const stageObj = STAGES.find(s => s.id === state.stageId) || STAGES[12];
+  const total = state.correctInStage + state.wrongInStage;
+  const acc = total > 0 ? Math.round((state.correctInStage / total) * 100) : 100;
+  const subject = encodeURIComponent(`קל - חשבון: ${state.kidName} השלים/ה שלב ${stageObj.id}`);
+  const body = encodeURIComponent(
+    `שלום ${state.motherName},\n\n` +
+    `${state.kidName} השלים/ה בהצלחה 50 תרגילים חיוביים בשלב ${stageObj.label}.\n` +
+    `תשובות נכונות: ${state.correctInStage}\n` +
+    `שגיאות: ${state.wrongInStage}\n` +
+    `אחוז הצלחה: ${acc}%\n` +
+    `זמן תרגול היום: ${formatTime(state.dailySeconds)} דקות.\n`
+  );
+  window.location.href = `mailto:${encodeURIComponent(state.motherEmail)}?subject=${subject}&body=${body}`;
 }
 
 function populateStageDropdown() {
@@ -639,42 +1018,57 @@ function populateStageDropdown() {
   sel.innerHTML = STAGES.map(s => `<option value="${s.id}">${s.label}</option>`).join("");
 }
 
-function updateUI() {
-  document.getElementById("motherName").value = state.motherName || "";
-  document.getElementById("motherEmail").value = state.motherEmail || "";
-
-  const kid = getActiveKid();
-  const stageObj = STAGES.find(s => s.id === kid.stageId) || STAGES[12];
-  document.getElementById("stageSelect").value = stageObj.id;
-  document.getElementById("stageTitle").textContent = stageObj.label;
-  document.getElementById("kidBanner").textContent = `תרגול עבור: ${kid.name}`;
-  document.getElementById("correctCountLabel").textContent = `${kid.correctInStage} / ${TARGET_CORRECT} נכונים`;
-  document.getElementById("progressBar").style.width = `${(kid.correctInStage / TARGET_CORRECT) * 100}%`;
-
-  const totalAnswered = kid.correctInStage + kid.wrongInStage;
-  const acc = totalAnswered > 0 ? Math.round((kid.correctInStage / totalAnswered) * 100) : 0;
-  document.getElementById("statCorrect").textContent = `${kid.correctInStage}`;
-  document.getElementById("statWrong").textContent = `${kid.wrongInStage}`;
-  document.getElementById("statAccuracy").textContent = `${acc}%`;
-
-  const motherPart = state.motherName ? `אמא: ${state.motherName}` : "פרופיל משפחתי";
-  const emailPart = state.motherEmail ? ` (${state.motherEmail})` : "";
-  document.getElementById("activeSummary").textContent = `${motherPart}${emailPart} | ${kid.name} — שלב ${stageObj.id}`;
-
-  const kidsList = document.getElementById("kidsList");
-  kidsList.innerHTML = state.kids.map(k => {
-    const activeClass = k.id === kid.id ? "kid-chip active" : "kid-chip";
-    return `<div class="${activeClass}" onclick="switchKid('${k.id}')">${k.name} (${k.stageId}: ${k.correctInStage}/50)</div>`;
-  }).join("");
-
-  if (kid.correctInStage >= TARGET_CORRECT) {
-    document.getElementById("nextStageArea").style.display = "block";
+function updateAllViews() {
+  const badge = document.getElementById("headerUserBadge");
+  if (state.registered) {
+    badge.innerHTML = `<span class="locked-badge">🔒 ${state.kidName}</span>`;
+  } else {
+    badge.innerHTML = "";
   }
+
+  const stageObj = STAGES.find(s => s.id === state.stageId) || STAGES[12];
+  const pct = `${(state.correctInStage / TARGET_CORRECT) * 100}%`;
+
+  // דף 2
+  document.getElementById("welcomeKidTitle").textContent = `שלום ${state.kidName}!`;
+  document.getElementById("motherInfoLine").textContent = `רשום/ה על שם אמא: ${state.motherName} • בחרו רמה להתחלה`;
+  document.getElementById("stageSelect").value = stageObj.id;
+  document.getElementById("page2ProgressLabel").textContent = `${state.correctInStage} / ${TARGET_CORRECT} נכונים`;
+  document.getElementById("page2ProgressBar").style.width = pct;
+
+  // דף 3
+  document.getElementById("practiceStageBadge").textContent = stageObj.label;
+  document.getElementById("practiceCountLabel").textContent = `${state.correctInStage} / ${TARGET_CORRECT}`;
+  document.getElementById("practiceProgressBar").style.width = pct;
+  document.getElementById("practiceKidLabel").textContent = `תרגיל עבור: ${state.kidName}`;
+
+  // דף 4
+  const total = state.correctInStage + state.wrongInStage;
+  const acc = total > 0 ? Math.round((state.correctInStage / total) * 100) : 100;
+  document.getElementById("summaryTitle").textContent = `כל הכבוד ${state.kidName}! הושלמו 50 תרגילים בחיוב!`;
+  document.getElementById("summarySubtitle").textContent = `סיימת בהצלחה את שלב ${stageObj.label}`;
+  document.getElementById("sumCorrect").textContent = `${state.correctInStage}`;
+  document.getElementById("sumWrong").textContent = `${state.wrongInStage}`;
+  document.getElementById("sumAccuracy").textContent = `${acc}%`;
+  document.getElementById("sumMotherEmail").textContent = `דיווח עבור אמא (${state.motherName} • ${state.motherEmail})`;
+
+  const idx = STAGES.findIndex(s => s.id === state.stageId);
+  const advBtn = document.getElementById("advanceStageBtn");
+  if (idx >= STAGES.length - 1) {
+    advBtn.textContent = "סיימת את כל השלבים! חזרה לבחירת רמה";
+    advBtn.onclick = () => goToPage(2);
+  } else {
+    advBtn.textContent = `עבור לשלב הבא (${STAGES[idx + 1].id}) ←`;
+    advBtn.onclick = advanceToNextStage;
+  }
+
+  updateTimerDisplays();
 }
 
 populateStageDropdown();
-updateUI();
 nextProblem(true);
+startDailyTimerLoop();
+goToPage(state.registered ? 2 : 1);
 </script>
 </body>
 </html>
